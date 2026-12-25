@@ -19,6 +19,7 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidd
 .menu{aspect-ratio:858/190;background-position:bottom;flex:none;margin-bottom:env(safe-area-inset-bottom)}
 .home:before{content:"";position:absolute;inset:37% 3% 51% 3%;background:#f3f3f3;border-radius:3.6cqw}
 .task{position:absolute;inset:36.8347% 2.7972% auto 2.5641%;height:12.3249%;border-radius:3.4cqw;background-size:105.665% auto;background-position:47.826% 34.1115%;animation:pulse 3s ease-in-out infinite}
+.task.ref .gift{position:absolute;left:3.45%;top:15.9%;width:8.87%;height:auto;background:#fffafb;background:color(display-p3 .99608 .98039 .98431);box-shadow:0 0 0 1cqw #fffafb}
 .task span{position:absolute;left:14.3%;right:7.6%;top:46%;bottom:10%;background:#fffafa;background:color(display-p3 .99608 .98039 .98431);text-align:left;font-size:3.08cqw;line-height:1.21;letter-spacing:-.055cqw;-webkit-text-stroke:.025cqw}
 .homeQR{position:absolute;left:69%;top:18.2073%;width:27.5%;height:14.986%;background:#fff9fa;border-radius:2.9cqw;display:grid;place-items:center}
 .homeQR .qr{width:24.7cqw;margin:0}
@@ -179,7 +180,7 @@ function home(){
   : offer ? `<strong>Ваш купон <b>−${offer.rate}%</b></strong><small>${offer.name}</small>` : ''
  const card=details
   ? `<button class="task earned">${gift}<div>${details}</div><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M6 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`
-  : `<button class="task ref" aria-label="Ваше задание. Вы уже 4 раза сходили в магазин в декабре. Откройте скидку на категорию"><span>Вы уже 4 раза сходили в магазин в декабре. Откройте скидку на категорию</span></button>`
+  : `<button class="task ref" aria-label="Ваше задание. Вы уже 4 раза сходили в магазин в декабре. Откройте скидку на категорию">${gift}<span>Вы уже 4 раза сходили в магазин в декабре. Откройте скидку на категорию</span></button>`
  main.innerHTML=`<div class="scroll"><div class="home ref" role="group" aria-label="Главная. Магнит Плюс. Демо. Неофициальный учебный прототип"><div class="homeQR">${qrCode}</div>${card}</div></div><div class="menu ref" aria-hidden="true"></div>`
  main.querySelector('button').onclick=february?showFebruary:offer?coupon:openTask
 }
