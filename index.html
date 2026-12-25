@@ -236,23 +236,26 @@ function coupon(){
  main.querySelector('footer').insertAdjacentHTML('beforeend','<button class="secondary">На главную</button>')
  main.querySelector('.secondary').onclick=home
 }
-function startJanuary(){
- january=goalAfter(goal,count)
+function monthSheet(title,body,action,onAction){
  const sheet=document.createElement('dialog')
  sheet.className='intro month'
- sheet.setAttribute('aria-labelledby','jan-title')
- sheet.innerHTML=`<div class="row"><h2 id="jan-title">Уже январь!</h2><button class="close" aria-label="Закрыть">×</button></div>
- <p>В декабре у вас было ${count} покупок. В январе сделайте <b>${january} покупок</b>, чтобы получить новый купон на скидку ${rangeText}.</p>
- ${progress('Январь',0,january)}
- <button class="primary">Прожить месяц</button>`
+ sheet.setAttribute('aria-labelledby','month-title')
+ sheet.innerHTML=`<div class="row"><h2 id="month-title">${title}</h2><button class="close" aria-label="Закрыть">×</button></div>
+ ${body}<button class="primary">${action}</button>`
  main.append(sheet)
  sheet.onclose=()=>sheet.remove()
  sheet.querySelector('.close').onclick=()=>sheet.close()
- sheet.querySelector('.primary').onclick=()=>{sheet.close();finish()}
+ sheet.querySelector('.primary').onclick=()=>{sheet.close();onAction()}
  sheet.showModal()
 }
+function startJanuary(){
+ january=goalAfter(goal,count)
+ monthSheet('Уже январь!',`<p>В декабре у вас было ${count} покупок. В январе сделайте <b>${january} покупок</b>, чтобы получить новый купон на скидку ${rangeText}.</p>
+ ${progress('Январь',0,january)}`,'Прожить месяц',finish)
+}
 function showFebruary(){
- page('feb','Ваше задание','Цель на февраль: '+february+' покупок','',progress('Февраль',0,february)+reward(),'Начать заново',reset,home)
+ monthSheet('Задание на февраль',`<p>В этом месяце ваша цель — <b>${february} покупок</b>.</p>
+ <p>Выполните задание, чтобы получить купон на скидку ${rangeText} на одну категорию.</p>`,'Начать заново',reset)
 }
 function finish(){
  const total=5
@@ -260,13 +263,13 @@ function finish(){
  let n=0
  function advance(){
  if(n===total){
- main.querySelector('h1').textContent='В этот раз без скидки. Цель на февраль: '+goalAfter(january,total)+' покупок'
- main.insertAdjacentHTML('beforeend','<footer><button class="primary">На главную</button></footer>')
- main.querySelector('.primary').onclick=()=>{
   february=goalAfter(january,total)
   choice=-1
-  home()
- }
+  main.querySelector('h1').textContent='В этот раз без скидки'
+  main.insertAdjacentHTML('beforeend','<footer><button class="primary">На главную</button></footer>')
+  main.querySelector('footer .primary').onclick=home
+  monthSheet('Итоги января',`<p>Вы совершили <b>${total} из ${january} покупок</b>. Для получения купона этого недостаточно.</p>
+  <p>В феврале цель снизится на одну покупку — <b>с ${january} до ${february}</b>.</p>`,'На главную',home)
  return
  }
  const slot=main.querySelectorAll('.slot')[n++];slot.classList.add('filled');slot.innerHTML=check
