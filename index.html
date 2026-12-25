@@ -212,7 +212,7 @@ function purchase(){
  }
  if(hours<3){
  page('wait','Ваше задание','Прошло 3 часа','','<div class="box row">'+clock+'Можно совершить следующую покупку</div>')
- timer=setTimeout(()=>{hours+=3;showCard()},4000)
+ timer=setTimeout(()=>{hours+=3;showCard()},3000)
  }else showCard()
 }
 function celebrate(){
